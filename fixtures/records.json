@@ -1,0 +1,124 @@
+{
+  "limits": {
+    "frames": 12,
+    "energy": 8
+  },
+  "actions": [
+    {
+      "id": "A",
+      "window": [
+        8,
+        15
+      ],
+      "before": 3,
+      "after": 3
+    },
+    {
+      "id": "B",
+      "window": [
+        13,
+        21
+      ],
+      "before": 4,
+      "after": 3
+    }
+  ],
+  "channels": {
+    "imu": {
+      "family": "mount",
+      "cost": 3
+    },
+    "radio": {
+      "family": "mount",
+      "cost": 2
+    },
+    "coach": {
+      "family": "independent",
+      "cost": 2
+    }
+  },
+  "events": [
+    {
+      "device": "H",
+      "boot": 1,
+      "kind": "trigger",
+      "candidate": "A",
+      "frame": 11,
+      "evidence": [
+        "imu",
+        "radio"
+      ]
+    },
+    {
+      "device": "H",
+      "boot": 1,
+      "kind": "lockAck",
+      "candidate": "A",
+      "frames": [
+        8,
+        14
+      ]
+    },
+    {
+      "device": "H",
+      "boot": 1,
+      "kind": "pinned",
+      "candidate": "A",
+      "frames": [
+        8,
+        14
+      ]
+    },
+    {
+      "device": "H",
+      "boot": 1,
+      "kind": "trigger",
+      "candidate": "B",
+      "frame": 17,
+      "evidence": [
+        "imu",
+        "coach"
+      ]
+    },
+    {
+      "device": "H",
+      "boot": 1,
+      "kind": "covered",
+      "frames": [
+        2,
+        8
+      ]
+    },
+    {
+      "device": "H",
+      "boot": 2,
+      "kind": "restart",
+      "frame": 0
+    },
+    {
+      "device": "H",
+      "boot": 1,
+      "kind": "complete",
+      "candidate": "B",
+      "frames": [
+        14,
+        20
+      ],
+      "receivedAfterBoot": 2
+    }
+  ],
+  "resume": [
+    {
+      "boot": 2,
+      "stillPinned": [
+        {
+          "boot": 1,
+          "frames": [
+            13,
+            17
+          ]
+        }
+      ]
+    }
+  ]
+}
