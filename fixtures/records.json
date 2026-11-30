@@ -1,124 +1,148 @@
 {
-  "limits": {
-    "frames": 12,
-    "energy": 8
-  },
-  "actions": [
-    {
-      "id": "A",
-      "window": [
-        8,
-        15
+  "printers": {
+    "P": {
+      "printable": [
+        6,
+        7
       ],
-      "before": 3,
-      "after": 3
+      "paper": 14,
+      "heatLimit": 10,
+      "decay": 1
     },
-    {
-      "id": "B",
-      "window": [
-        13,
-        21
+    "Q": {
+      "printable": [
+        7,
+        6
       ],
-      "before": 4,
-      "after": 3
+      "paper": 12,
+      "heatLimit": 7,
+      "decay": 2
     }
-  ],
-  "channels": {
-    "imu": {
-      "family": "mount",
-      "cost": 3
+  },
+  "orders": {
+    "D1": {
+      "size": [
+        6,
+        7
+      ],
+      "mark": [
+        [
+          0,
+          6
+        ],
+        [
+          3,
+          7
+        ]
+      ],
+      "rotate": true,
+      "stripsHeat": [
+        5,
+        5,
+        1
+      ],
+      "onePiece": true,
+      "due": 10
     },
-    "radio": {
-      "family": "mount",
-      "cost": 2
-    },
-    "coach": {
-      "family": "independent",
-      "cost": 2
+    "D2": {
+      "size": [
+        5,
+        6
+      ],
+      "mark": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "rotate": false,
+      "stripsHeat": [
+        2,
+        2,
+        2
+      ],
+      "onePiece": false,
+      "due": 8
     }
   },
   "events": [
     {
-      "device": "H",
-      "boot": 1,
-      "kind": "trigger",
-      "candidate": "A",
-      "frame": 11,
-      "evidence": [
-        "imu",
-        "radio"
-      ]
+      "device": "P",
+      "kind": "queue",
+      "order": "D1",
+      "cycle": 2,
+      "job": "p11",
+      "at": 1
     },
     {
-      "device": "H",
-      "boot": 1,
-      "kind": "lockAck",
-      "candidate": "A",
-      "frames": [
-        8,
-        14
-      ]
-    },
-    {
-      "device": "H",
-      "boot": 1,
-      "kind": "pinned",
-      "candidate": "A",
-      "frames": [
-        8,
-        14
-      ]
-    },
-    {
-      "device": "H",
-      "boot": 1,
-      "kind": "trigger",
-      "candidate": "B",
-      "frame": 17,
-      "evidence": [
-        "imu",
-        "coach"
-      ]
-    },
-    {
-      "device": "H",
-      "boot": 1,
-      "kind": "covered",
-      "frames": [
-        2,
-        8
-      ]
-    },
-    {
-      "device": "H",
-      "boot": 2,
-      "kind": "restart",
-      "frame": 0
-    },
-    {
-      "device": "H",
-      "boot": 1,
-      "kind": "complete",
-      "candidate": "B",
-      "frames": [
-        14,
-        20
+      "device": "P",
+      "kind": "feed",
+      "order": "D1",
+      "cycle": 2,
+      "job": "p11",
+      "stock": [
+        0,
+        4
       ],
-      "receivedAfterBoot": 2
+      "rows": [
+        0,
+        4
+      ],
+      "heat": 9,
+      "at": 3
+    },
+    {
+      "device": "P",
+      "kind": "cancel-ack",
+      "order": "D1",
+      "cycle": 2,
+      "job": "p11",
+      "at": 4
+    },
+    {
+      "device": "Q",
+      "kind": "cal-strip",
+      "cycle": 3,
+      "printable": [
+        7,
+        6
+      ],
+      "at": 5
+    },
+    {
+      "device": "P",
+      "kind": "cut",
+      "order": "D1",
+      "cycle": 2,
+      "job": "p11",
+      "rows": [
+        0,
+        4
+      ],
+      "at": 5,
+      "received": 7
+    },
+    {
+      "device": "P",
+      "kind": "restart",
+      "cycle": 3,
+      "at": 6
     }
   ],
-  "resume": [
+  "choices": [
     {
-      "boot": 2,
-      "stillPinned": [
-        {
-          "boot": 1,
-          "frames": [
-            13,
-            17
-          ]
-        }
-      ]
+      "printer": "P",
+      "rotation": 0,
+      "coolFor": 3
+    },
+    {
+      "printer": "Q",
+      "rotation": 90,
+      "coolFor": 2
     }
   ]
 }

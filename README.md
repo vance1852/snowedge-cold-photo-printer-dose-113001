@@ -1,10 +1,10 @@
-# 头盔拍摄触发的共因辨别与环形缓冲锁片
+# 夜场自助照片的打印裁边与余热重排
 
 fixtures/program.txt 保存源声明或示例规程。fixtures/records.json 保存与之对应的合成工位或业务记录。
 
 ## 交换约定
 
-frames 采用半开范围；lockAck 是受理；pinned 是实锁；covered 是缓存已覆盖的范围。boot 标识缓存代；evidence 中 family 相同视为有共同误触原因。
+size、mark、stock 用半开位置范围描述。rotate 可旋转方向。queue 是收件，feed 为实耗纸段，cut 与 issued 表示实见。heat 是已实际累积热量。restart 后不重置物理余热。
 
 ## 读取资料
 
