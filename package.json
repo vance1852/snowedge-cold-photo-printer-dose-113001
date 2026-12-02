@@ -1,0 +1,16 @@
+{
+  "name": "night-photo-print-station",
+  "version": "1.0.0",
+  "private": true,
+  "description": "景区晚场照片终端：热敏便携打印机版式/纸幅/余热对账与重排联调（Node.js 标准库）",
+  "engines": {
+    "node": "24.22.2"
+  },
+  "scripts": {
+    "test": "node --test",
+    "start": "node index.mjs",
+    "json": "node index.mjs --json",
+    "input": "node input.mjs"
+  },
+  "license": "UNLICENSED"
+}
